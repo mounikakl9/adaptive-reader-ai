@@ -12,7 +12,7 @@ LEVEL_NAMES = {0: "Standard", 1: "Supported", 2: "High support"}
 PROFILES = {
     0: dict(font_px=18, line_height=1.5, width_ch=75, theme="light", mode="full"),
     1: dict(font_px=22, line_height=1.7, width_ch=62, theme="light", mode="chunked"),
-    2: dict(font_px=28, line_height=1.9, width_ch=50, theme="contrast", mode="summary"),
+    2: dict(font_px=30, line_height=1.9, width_ch=50, theme="contrast", mode="summary"),
 }
 
 STOPWORDS = set(
