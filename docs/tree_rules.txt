@@ -1,0 +1,46 @@
+|--- comfort <= 3.50
+|   |--- wpm <= 211.53
+|   |   |--- comfort <= 2.50
+|   |   |   |--- zoom_requests <= 0.50
+|   |   |   |   |--- class: 2
+|   |   |   |--- zoom_requests >  0.50
+|   |   |   |   |--- class: 2
+|   |   |--- comfort >  2.50
+|   |   |   |--- wpm <= 143.42
+|   |   |   |   |--- class: 2
+|   |   |   |--- wpm >  143.42
+|   |   |   |   |--- class: 1
+|   |--- wpm >  211.53
+|   |   |--- comfort <= 2.50
+|   |   |   |--- wpm <= 301.97
+|   |   |   |   |--- class: 1
+|   |   |   |--- wpm >  301.97
+|   |   |   |   |--- class: 0
+|   |   |--- comfort >  2.50
+|   |   |   |--- zoom_requests <= 1.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- zoom_requests >  1.50
+|   |   |   |   |--- class: 1
+|--- comfort >  3.50
+|   |--- wpm <= 180.98
+|   |   |--- comfort <= 4.50
+|   |   |   |--- zoom_requests <= 1.50
+|   |   |   |   |--- class: 1
+|   |   |   |--- zoom_requests >  1.50
+|   |   |   |   |--- class: 1
+|   |   |--- comfort >  4.50
+|   |   |   |--- wpm <= 130.97
+|   |   |   |   |--- class: 1
+|   |   |   |--- wpm >  130.97
+|   |   |   |   |--- class: 0
+|   |--- wpm >  180.98
+|   |   |--- zoom_requests <= 2.50
+|   |   |   |--- wpm <= 222.05
+|   |   |   |   |--- class: 0
+|   |   |   |--- wpm >  222.05
+|   |   |   |   |--- class: 0
+|   |   |--- zoom_requests >  2.50
+|   |   |   |--- wpm <= 247.02
+|   |   |   |   |--- class: 0
+|   |   |   |--- wpm >  247.02
+|   |   |   |   |--- class: 0
