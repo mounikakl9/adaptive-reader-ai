@@ -90,6 +90,7 @@ with st.sidebar:
     st.header("4. Content")
     choice = st.selectbox("Choose a text", list(samples) + ["Paste my own text"])
     custom = st.text_area("Your text", height=120) if choice == "Paste my own text" else ""
+    night = st.checkbox("Simulate night time")  # CHANGE 3
 
 # ---------------- Features -> model -> profile ----------------
 if persona:
@@ -117,6 +118,10 @@ if control.startswith("Adaptive") and ss.last_level != level:
 
 # ---------------- Styling (this is the adaptive part the user sees) ----------------
 bg, fg = ("#0b0b0b", "#ffe66b") if p["theme"] == "contrast" else ("#ffffff", "#1b1b1b")
+# ---- CHANGE 3: time-of-day theme ----
+hour = 22 if night else datetime.now().hour
+if control.startswith("Adaptive") and p["theme"] == "light" and (hour >= 20 or hour < 6):
+    bg, fg = "#1e1e1e", "#e8e8e8"
 st.markdown(f"""
 <style>
 .reader {{ background:{bg}; color:{fg}; font-size:{p['font_px']}px; line-height:{p['line_height']};
