@@ -57,6 +57,7 @@ ss.setdefault("zoom_requests", 0)
 ss.setdefault("manual_offset", 0)
 ss.setdefault("log", [])
 ss.setdefault("last_level", None)
+ss.setdefault("bias", 0)
 
 # ---------------- Sidebar: signals + controls ----------------
 with st.sidebar:
@@ -100,7 +101,7 @@ row = feature_row(wpm, comfort_v, zoom, minutes)
 ai_level, probs = predict_level(model, row)
 
 if control.startswith("Adaptive"):
-    level = ai_level
+    level = min(2, max(0, ai_level + ss.bias))  # CHANGE 1: AI choice + your personal correction
 elif control.startswith("Adaptable"):
     level = manual_level
 else:
@@ -135,6 +136,10 @@ if not text:
     st.info("Paste some text in the sidebar to begin.")
     st.stop()
 
+# ---- CHANGE 2: content-aware adaptation (hard text + needs support -> key points) ----
+if control.startswith("Adaptive") and level == 1 and flesch_reading_ease(text) < 35:
+    p["mode"] = "summary"
+
 m1, m2, m3, m4 = st.columns(4)
 m1.metric("Support level", LEVEL_NAMES[level], help="Chosen by the model in Adaptive mode.")
 m2.metric("Font size", f"{p['font_px']} px")
@@ -160,6 +165,16 @@ if b2.button("A+"):
     ss.manual_offset += 1
     ss.zoom_requests += 1  # asking for bigger text is itself a signal the model uses
     st.rerun()
+
+# ---- CHANGE 1: personal correction buttons ----
+f1, f2 = st.columns(2)
+if f1.button("😕 Too much help"):
+    ss.bias -= 1
+    st.rerun()
+if f2.button("🔍 I need more help"):
+    ss.bias += 1
+    st.rerun()
+st.caption(f"Your personal correction to the AI: {ss.bias:+d}")
 
 st.markdown(f"<div class='reader'>{body_html}</div>", unsafe_allow_html=True)
 if p["mode"] == "summary":

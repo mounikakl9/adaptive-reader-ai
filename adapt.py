@@ -4,7 +4,6 @@ Kept separate from the Streamlit UI so it can be tested without a browser.
 """
 import math
 import re
-
 FEATURES = ["wpm", "comfort", "zoom_requests", "minutes_active"]
 LEVEL_NAMES = {0: "Standard", 1: "Supported", 2: "High support"}
 
