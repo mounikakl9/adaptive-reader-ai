@@ -6,8 +6,8 @@ line width, contrast theme, and how much text is shown (full text, chunked, or k
 Every change is **explained** and can be **overridden**.
 
 Course: MSAI 631 B01, AI for Human-Computer Interaction (University of the Cumberlands)
-GitHub URL: https://github.com/<your-username>/adaptive-reader-ai   <- replace after you create the repo
-Live demo: <your Streamlit Community Cloud URL>   <- replace after deployment
+GitHub URL: https://github.com/mounikakl9/adaptive-reader-ai
+Live demo: https://mounika-adaptive-ai-project.streamlit.app/
 
 ## How it works
 | Signal (input) | How it is obtained |
@@ -34,6 +34,13 @@ python train_model.py           # creates model/ and docs/ (already included)
 streamlit run app.py
 python -m pytest -q             # 7 tests
 ```
+
+## Features added during the project
+1. **Personal correction (feedback loop):** "Too much help" / "I need more help" buttons shift the AI's chosen level (-2 to +2, capped between Standard and High support).
+2. **Content-aware summary:** when the reader is at "Supported" and the text is hard (Flesch < 35), key points are shown.
+3. **Time-of-day theme:** a dark, low-glare theme after 8 pm or before 6 am (with a "Simulate night time" test box).
+4. **Read aloud:** a button that speaks the displayed text using the browser's speech feature.
+5. Own sample text added to `data/samples.json`, and a profile setting tuned in `adapt.py`.
 
 ## Limitations
 - Training labels are synthetic, so accuracy shows the pipeline works, not that it is validated for real people.

@@ -8,6 +8,7 @@ from datetime import datetime
 import joblib
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components  # CHANGE 4
 
 from adapt import (FEATURES, LEVEL_NAMES, PROFILES, chunk_sentences, explain_contributions, feature_row,
                    flesch_reading_ease, predict_level, split_sentences, summarize)
@@ -182,6 +183,17 @@ if f2.button("🔍 I need more help"):
 st.caption(f"Your personal correction to the AI: {ss.bias:+d}")
 
 st.markdown(f"<div class='reader'>{body_html}</div>", unsafe_allow_html=True)
+# ---- CHANGE 4: read-aloud button (browser speech, nothing to install) ----
+speech_text = json.dumps(shown_text).replace("</", "<\\/")
+read_aloud_html = (
+    "<button id='b' style='font-size:18px;padding:6px 14px'>🔊 Read aloud</button>"
+    "<script>document.getElementById('b').onclick=function(){speechSynthesis.cancel();"
+    f"speechSynthesis.speak(new SpeechSynthesisUtterance({speech_text}));}};</script>"
+)
+if hasattr(st, "iframe"):  # newer Streamlit
+    st.iframe(read_aloud_html, height=60)
+else:
+    components.html(read_aloud_html, height=60)
 if p["mode"] == "summary":
     with st.expander("Show the full original text (you are always in control)"):
         st.write(text)

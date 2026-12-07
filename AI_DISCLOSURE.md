@@ -1,15 +1,17 @@
 # AI-tool disclosure (required by the assignment)
 
 Tool used: Claude (Anthropic), a generative AI assistant, in a chat session (December 2026).
+The project was built from scratch; no existing sample was forked.
 
-| File | Created by | Author's role (edit to match what you really did) |
+| File | Created by | Author's role |
 |---|---|---|
-| adapt.py (policy, Flesch score, summariser, explanation) | Drafted by Claude | Read, ran, tested; <describe any change you made> |
-| train_model.py (synthetic data, model comparison) | Drafted by Claude | Ran; reviewed the results; <changes> |
-| app.py (Streamlit interface) | Drafted by Claude | Ran, tested all modes with personas; <changes> |
-| data/samples.json (three original texts) | Drafted by Claude | Read; <added/edited texts?> |
-| tests/test_adapt.py | Drafted by Claude | Ran (7 tests pass) |
+| adapt.py (policy, Flesch score, summariser, explanation) | Drafted by Claude | Read, ran and tested it; tuned one profile setting |
+| train_model.py (synthetic data, model comparison) | Drafted by Claude | Ran it and reviewed the accuracy results |
+| app.py (Streamlit interface) | Drafted by Claude, including the four added features below | Ran and tested all modes with personas; applied and tested the four feature changes |
+| app.py: personal-correction buttons, content-aware summary, night theme, read-aloud button | Code drafted by Claude at my request | Chose the features, applied them, tested them and took screenshots |
+| data/samples.json (three original texts) | Drafted by Claude | Added my own sample text |
+| tests/test_adapt.py | Drafted by Claude | Ran it (7 tests pass) |
 | README.md, GUIDE.md | Drafted by Claude | Edited with my GitHub and app URLs |
 
-The project was built from scratch (no existing sample was forked). The author selected the idea, deployed it,
-documented the screenshots, and wrote the report; AI-generated code is identified above.
+All AI-generated code is identified above. I selected the idea, ran and deployed the app, tested it, documented the
+process with screenshots, and wrote the report.
